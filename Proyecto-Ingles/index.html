@@ -49,6 +49,12 @@
         <button onclick="verHistorial(); toggleMenuPerfil();" style="width:100%; padding:12px 15px; background:white; border:none; text-align:left; cursor:pointer; font-size:14px; color:#1B1035;">
           📊 Ver mi historial
         </button>
+        <button onclick="verRanking(); toggleMenuPerfil();" style="width:100%; padding:12px 15px; background:white; border:none; text-align:left; cursor:pointer; font-size:14px; color:#1B1035;">
+          🏆 Ver ranking
+        </button>
+        <button onclick="guardarCopia(); toggleMenuPerfil();" style="width:100%; padding:12px 15px; background:white; border:none; text-align:left; cursor:pointer; font-size:14px; color:#1B1035;">
+          💾 Guardar copia
+        </button>
         <button onclick="cerrarSesion()" style="width:100%; padding:12px 15px; background:white; border:none; text-align:left; cursor:pointer; font-size:14px; color:#E74C3C; border-top:1px solid #e5e5e5;">
           🚪 Cerrar sesión
         </button>
@@ -79,31 +85,37 @@
       <button class="tarjeta-modo" data-modo="submenu-verbos">
         <span class="emoji-modo">🌟</span>
         <div class="titulo-modo">Write, Listen and Speak</div>
-        <div class="desc-modo">Practice words with pictures: write, choose, listen and speak.</div>
+        <div class="desc-modo">Words with pictures.</div>
       </button>
 
       <button class="tarjeta-modo" data-modo="preguntas">
         <span class="emoji-modo">❓</span>
         <div class="titulo-modo">Questions &amp; Answers</div>
-        <div class="desc-modo">Read the question and choose the correct answer.</div>
+        <div class="desc-modo">Choose the right answer.</div>
       </button>
 
       <button class="tarjeta-modo" data-modo="oraciones">
         <span class="emoji-modo">📝</span>
         <div class="titulo-modo">Build sentences</div>
-        <div class="desc-modo">Build the correct sentence by tapping the words in the right order.</div>
+        <div class="desc-modo">Tap the words in order.</div>
       </button>
 
       <button class="tarjeta-modo" data-modo="submenu-frases">
         <span class="emoji-modo">💬</span>
         <div class="titulo-modo">Frequent phrases</div>
-        <div class="desc-modo">Build, write, listen to and say the most common phrases.</div>
+        <div class="desc-modo">Everyday phrases.</div>
       </button>
 
       <button class="tarjeta-modo" id="card-canta-habla" data-modo="musica">
         <span class="emoji-modo">🎵</span>
         <div class="titulo-modo">Listen, Sing and Speak</div>
-        <div class="desc-modo">Listen to the song, pronounce the phrases with the microphone and complete each level.</div>
+        <div class="desc-modo">Sing along with songs.</div>
+      </button>
+
+      <button class="tarjeta-modo" id="card-ranking" data-modo="ranking">
+        <span class="emoji-modo">🏆</span>
+        <div class="titulo-modo">Ranking</div>
+        <div class="desc-modo">See the top scores.</div>
       </button>
     </div>
   </div>
@@ -120,31 +132,31 @@
       <button class="tarjeta-modo" data-modo="completo">
         <span class="emoji-modo">🌟</span>
         <div class="titulo-modo">Write, Listen and Speak</div>
-        <div class="desc-modo">For each picture: write the word, listen to it, then say it out loud.</div>
+        <div class="desc-modo">Write, listen and say it.</div>
       </button>
 
       <button class="tarjeta-modo" data-modo="escribir">
         <span class="emoji-modo">✍️</span>
         <div class="titulo-modo">Write the word</div>
-        <div class="desc-modo">Look at the picture and write the word in English.</div>
+        <div class="desc-modo">Write the word.</div>
       </button>
 
       <button class="tarjeta-modo" data-modo="elegir">
         <span class="emoji-modo">🔤</span>
         <div class="titulo-modo">Choose the right word</div>
-        <div class="desc-modo">Look at the picture and choose the right word.</div>
+        <div class="desc-modo">Pick the word.</div>
       </button>
 
       <button class="tarjeta-modo" data-modo="escuchar">
         <span class="emoji-modo">🎧</span>
         <div class="titulo-modo">Listen and write</div>
-        <div class="desc-modo">Listen to the word and write it.</div>
+        <div class="desc-modo">Hear it, write it.</div>
       </button>
 
       <button class="tarjeta-modo" data-modo="hablar">
         <span class="emoji-modo">🎤</span>
         <div class="titulo-modo">Speak</div>
-        <div class="desc-modo">Look at the picture and say the word in English out loud.</div>
+        <div class="desc-modo">Say the word.</div>
       </button>
     </div>
   </div>
@@ -352,7 +364,7 @@
     <div id="musicaCatalogo">
       <div class="musica-card musica-catalogo-card">
         <h2 class="musica-catalogo-titulo">🎵 Listen, Sing and Speak</h2>
-        <p class="musica-catalogo-subtitulo">Choose a song and complete it to unlock the next one.</p>
+        <p class="musica-catalogo-subtitulo">Finish a song to unlock the next.</p>
         <p class="musica-dificultad-actual">
           Selected difficulty: <span id="musicaDificultadActual">Easy</span>
         </p>
@@ -470,6 +482,18 @@
     </div>
   </div>
 
+  <!-- PANTALLA DE RANKING (MODAL) -->
+  <div id="pantallaRanking" class="oculto" style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:9999; display:flex; align-items:center; justify-content:center;">
+    <div style="background:white; border-radius:20px; padding:30px; max-width:560px; width:90%; max-height:85vh; overflow-y:auto; box-shadow:0 20px 60px rgba(0,0,0,0.5);">
+      <h2 style="color:#58CC02; margin-top:0; text-align:center;">🏆 Ranking</h2>
+      <p id="subtituloRanking" style="text-align:center; color:#777; font-size:13px; margin-top:0;">Total points across all 3 levels.</p>
+      <div id="listaRanking" style="margin:20px 0;">
+        <!-- Aquí se inserta el ranking -->
+      </div>
+      <button onclick="cerrarRanking()" style="width:100%; padding:15px; background:#58CC02; color:white; border:none; border-radius:12px; font-size:16px; font-weight:bold; cursor:pointer; margin-top:15px; box-shadow:0 4px 0 #46a302;">Close</button>
+    </div>
+  </div>
+
   <!-- Código (el orden importa: primero los datos, el juego al final) -->
   <script src="compartido/datos.js"></script>
   <script src="flashcards/vocabulario.js"></script>
@@ -477,6 +501,9 @@
   <script src="preguntas/preguntas-datos.js"></script>
   <script src="frases/frases-datos.js"></script>
   <script src="compartido/usuarios.js"></script>
+  <script src="compartido/datos-guardados.js"></script>
+  <script src="compartido/copia-datos.js"></script>
+    <script src="compartido/ranking.js"></script>
   <script src="compartido/audio.js"></script>
   <script src="compartido/nucleo.js"></script>
   <script src="flashcards/flashcards.js"></script>

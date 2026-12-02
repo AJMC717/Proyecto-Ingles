@@ -118,7 +118,11 @@ const CATALOGO_CANCIONES = [
 ];
 
 const MUSICA_TOTAL_RONDAS = 2;
-const MUSICA_PUNTOS_POR_LINEA = 50;
+// Puntos por línea según la dificultad (mismo estándar que el resto del juego:
+// PUNTOS_POR_NIVEL está en nucleo.js).
+function puntosPorLineaMusica() {
+  return PUNTOS_POR_NIVEL[obtenerDificultadMusica()] || PUNTOS_POR_NIVEL.facil;
+}
 
 let cancionActualMusica = CATALOGO_CANCIONES[0];
 let CANCION_DATOS = cancionActualMusica.datos;
@@ -223,7 +227,7 @@ function detenerAudios() {
 
 function hablarGuiaMusica(texto, tokenGuia) {
   if (!("speechSynthesis" in window)) {
-    mostrarFeedbackMusica("Could not play the audio. Check the MP3 files or use Chrome/Edge.", "reintento");
+    mostrarFeedbackMusica("Couldn't play the audio. Try Chrome.", "reintento");
     return;
   }
 
@@ -364,7 +368,7 @@ function pronunciarLinea() {
 
   const Reconocimiento = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!Reconocimiento) {
-    mostrarFeedbackMusica("Your browser cannot recognize speech. Use Chrome or Edge.", "reintento");
+    mostrarFeedbackMusica("Speech not supported. Use Chrome or Edge.", "reintento");
     return;
   }
 
@@ -407,11 +411,11 @@ function pronunciarLinea() {
     if (evento.error === "not-allowed" || evento.error === "service-not-allowed") {
       mostrarFeedbackMusica("I need permission to use the microphone.", "reintento");
     } else if (evento.error === "network") {
-      mostrarFeedbackMusica("There is no internet or the voice service is blocked. Try Chrome.", "reintento");
+      mostrarFeedbackMusica("No internet or voice service. Try Chrome.", "reintento");
     } else if (evento.error === "no-speech") {
-      mostrarFeedbackMusica("I didn't hear you. Press “Speak” and try again.", "reintento");
+      mostrarFeedbackMusica("I didn't hear you. Try again.", "reintento");
     } else if (evento.error !== "aborted") {
-      mostrarFeedbackMusica("I couldn't hear you (" + evento.error + "). Try again.", "reintento");
+      mostrarFeedbackMusica("Couldn't hear you. Try again.", "reintento");
     }
   };
 
@@ -437,7 +441,7 @@ function pronunciarLinea() {
     boton.classList.remove("escuchando");
     boton.disabled = false;
     boton.textContent = "🎤 Speak";
-    mostrarFeedbackMusica("Could not start the microphone. Try again.", "reintento");
+    mostrarFeedbackMusica("Couldn't start the microphone.", "reintento");
   }
 }
 
@@ -456,7 +460,7 @@ function evaluarPronunciacionMusica(alternativas, linea) {
 
   if (acierto) {
     musicaLineaCompletada = true;
-    puntajeTotal += MUSICA_PUNTOS_POR_LINEA;
+    puntajeTotal += puntosPorLineaMusica();
 
     const botonGuia = document.getElementById("btnMusicaGuia");
     const botonMic = document.getElementById("btnMusicaMic");
@@ -465,7 +469,7 @@ function evaluarPronunciacionMusica(alternativas, linea) {
     botonMic.classList.remove("escuchando");
     botonMic.textContent = "✅ Good!";
 
-    mostrarFeedbackMusica("Excellent pronunciation! ✨ +" + MUSICA_PUNTOS_POR_LINEA + " pts", "exito");
+    mostrarFeedbackMusica("✨ +" + puntosPorLineaMusica() + " pts", "exito");
     actualizarPantallaMusica();
     reproducirSonidoExito();
 
@@ -473,7 +477,8 @@ function evaluarPronunciacionMusica(alternativas, linea) {
   } else {
     musicaErroresLinea++;
     musicaErroresTotales++;
-    mostrarFeedbackMusica("Almost, try again 🔄 (attempt " + musicaErroresLinea + ")", "reintento");
+    sonidoFallo();
+    mostrarFeedbackMusica("Almost 🔄 Try again (" + musicaErroresLinea + ")", "reintento");
   }
 }
 
@@ -496,9 +501,9 @@ function avanzarLineaMusica() {
       return;
     }
 
-    mostrarFeedbackMusica("🎉 Round 1 complete! Round 2 starts now.", "exito");
+    mostrarFeedbackMusica("🎉 Round 2!", "exito");
   } else {
-    mostrarFeedbackMusica("Listen to the guide and repeat the phrase with the microphone.", "");
+    mostrarFeedbackMusica("Listen, then repeat the phrase.", "");
   }
 
   musicaLineaCompletada = false;
@@ -548,7 +553,7 @@ function mostrarResultadosMusica() {
     } else if (siguiente.disponible) {
       desbloqueo.textContent = "🔓 Song " + siguiente.numero + " unlocked!";
     } else {
-      desbloqueo.textContent = "🔓 Song " + siguiente.numero + " unlocked! It's coming soon.";
+      desbloqueo.textContent = "🔓 Song " + siguiente.numero + " unlocked (coming soon)";
     }
   }
 
@@ -606,8 +611,10 @@ function guardarHistorialMusica() {
     const clave = "hist_" + usuario;
     const historial = JSON.parse(localStorage.getItem(clave) || "[]");
     historial.push({
+      id: nuevoIdRanking(),
       fecha: new Date().toLocaleString(),
       modo: "Listen, Sing and Speak",
+      dificultad: obtenerDificultadMusica(),
       puntaje: puntajeTotal,
       rachaMaxima: 0
     });
@@ -799,10 +806,10 @@ function reanudarEstadoMusica(estado) {
       botonMic.classList.remove("escuchando");
       botonMic.textContent = "✅ Good!";
     }
-    mostrarFeedbackMusica("Resuming... This line is already complete.", "exito");
+    mostrarFeedbackMusica("Line already complete.", "exito");
     musicaTimeoutAvance = setTimeout(avanzarLineaMusica, 900);
   } else {
-    mostrarFeedbackMusica("Progress restored. Listen to the guide and repeat the phrase.", "");
+    mostrarFeedbackMusica("Listen and repeat the phrase.", "");
   }
 }
 
@@ -1027,7 +1034,7 @@ function manejarVolverMusica() {
 
 function actualizarPantallaMusica() {
   const totalLineas = CANCION_DATOS.length;
-  const totalPosible = totalLineas * MUSICA_TOTAL_RONDAS * MUSICA_PUNTOS_POR_LINEA;
+  const totalPosible = totalLineas * MUSICA_TOTAL_RONDAS * puntosPorLineaMusica();
   const tituloCancion = document.getElementById("musicaTituloCancion");
   if (tituloCancion) {
     tituloCancion.textContent = "🎶 " + cancionActualMusica.titulo;
@@ -1078,7 +1085,7 @@ function iniciarSesionMusica() {
   if (desbloqueo) desbloqueo.textContent = "";
 
   actualizarPantallaMusica();
-  mostrarFeedbackMusica("Listen to the guide and repeat the phrase with the microphone.", "");
+  mostrarFeedbackMusica("Listen, then repeat the phrase.", "");
 }
 
 function abrirSeccionMusica() {

@@ -140,7 +140,7 @@
       fila.appendChild(boton);
     }
     document.getElementById("textoCantidadOraciones").textContent =
-      categoriaOraciones === "mix" ? "🎲 Mix: 16 sentences from all the categories" : "10 sentences per level";
+      categoriaOraciones === "mix" ? "🎲 Mix: 16 random sentences" : "10 sentences per level";
   }
 
   // Al tocar una dificultad empieza el juego (se pide el micrófono antes, como en Speak)
@@ -184,12 +184,12 @@
 
     if (!ReconocimientoVoz) {
       // Sin reconocimiento de voz (por ejemplo Firefox) no se puede comprobar: se deja seguir
-      mensaje.textContent = "Your browser can't recognize speech. Try Chrome or Edge.";
+      mensaje.textContent = "Speech not supported. Try Chrome or Edge.";
       document.getElementById("btnMicOracion").classList.add("oculto");
       document.getElementById("btnSiguienteOracion").classList.remove("oculto");
       return;
     }
-    mensaje.textContent += " Now say the sentence out loud! 🎤";
+    mensaje.textContent += " Now say it! 🎤";
     esperarVozYEscuchar(numeroHablaOracion);
   }
 
@@ -236,12 +236,12 @@
         mensaje.textContent = "I need permission to use the microphone.";
         document.getElementById("btnSiguienteOracion").classList.remove("oculto");
       } else if (evento.error === "network") {
-        mensaje.textContent = "No internet (or the voice service is blocked). Check your connection or try Chrome.";
+        mensaje.textContent = "No internet or voice service. Try Chrome.";
         document.getElementById("btnSiguienteOracion").classList.remove("oculto");
       } else if (evento.error === "no-speech") {
-        mensaje.textContent = "I didn't hear you, tap the microphone and try again.";
+        mensaje.textContent = "I didn't hear you. Try again.";
       } else if (evento.error !== "aborted") {
-        mensaje.textContent = "I could not hear you (" + evento.error + "). Try again.";
+        mensaje.textContent = "Couldn't hear you. Try again.";
       }
     };
 
@@ -264,7 +264,7 @@
     if (escuchadas.some(t => coincideOracionHablada(t, correcta))) {
       hablaOracionOk = true;
       document.getElementById("btnMicOracion").disabled = true;
-      mensaje.textContent = "Great pronunciation! 🎤🎉";
+      mensaje.textContent = "🎤🎉 Great!";
       avanzar();
       return;
     }
@@ -272,10 +272,10 @@
     intentosHablaOracion++;
     const oido = 'I heard: "' + (escuchadas[0] || "...") + '"';
     if (intentosHablaOracion >= 3) {
-      mensaje.textContent = "💡 " + oido + ". Listen to the help and try again!";
+      mensaje.textContent = "💡 " + oido + ". Listen and try again!";
       decirEnVozAlta(q.oracionCorrecta, 0.6);
     } else {
-      mensaje.textContent = "❌ " + oido + ". Try again! (attempt " + intentosHablaOracion + " of 3)";
+      mensaje.textContent = "❌ " + oido + " (" + intentosHablaOracion + "/3)";
     }
   }
 

@@ -39,7 +39,7 @@
       fila.appendChild(boton);
     }
     document.getElementById("textoCantidadFrases").textContent =
-      categoriaFrases === "mix" ? "🎲 Mix: 10 random phrases from all the categories" : "10 phrases per level";
+      categoriaFrases === "mix" ? "🎲 Mix: 10 random phrases" : "10 phrases per level";
   }
 
   // Devuelve las frases de una categoría y un nivel.
@@ -61,7 +61,7 @@
     boton.addEventListener("click", function () {
       nivelFrases = boton.dataset.nivel;
       if (listaDeFrases(categoriaFrases, nivelFrases).length === 0) {
-        mostrarAlerta("Aún no hay contenido", "🚧 Este nivel todavía no tiene frases.");
+        mostrarAlerta("Sin contenido", "🚧 Este nivel aún no tiene frases.");
         return;
       }
       document.getElementById("pantallaFrases").classList.add("oculto");
@@ -114,21 +114,21 @@
 
     if (n === 1) {
       consigna.textContent = q.traduccion;
-      mensaje.textContent = "🧩 Step 1: tap the words to build the phrase.";
+      mensaje.textContent = "🧩 Step 1: build the phrase";
       prepararZonaOraciones(q);
     } else if (n === 2) {
       consigna.textContent = q.traduccion;
-      mensaje.textContent = "✍️ Step 2: now write the phrase yourself.";
+      mensaje.textContent = "✍️ Step 2: write it";
       inputRespuesta.placeholder = "Write the phrase in English...";
       prepararZonaTexto();
     } else if (n === 3) {
       consigna.textContent = q.respuestaCorrecta;
-      mensaje.textContent = "🔊 Step 3: listen to the phrase as many times as you want.";
+      mensaje.textContent = "🔊 Step 3: listen";
       btnPaso.textContent = "Now speak ➡";
       decirEnVozAlta(q.respuestaCorrecta, 0.9);
     } else {
       consigna.textContent = q.respuestaCorrecta;
-      mensaje.textContent = "🎤 Step 4: say the phrase out loud!";
+      mensaje.textContent = "🎤 Step 4: say it!";
       btnPaso.textContent = "Next phrase ➡";
       prepararZonaHablar();
     }
@@ -139,7 +139,7 @@
     if (pasoFrase === 3) { irAPasoFrase(4); return; }
     // Para pasar a la siguiente frase hay que pronunciar bien (si el navegador reconoce voz)
     if (!pronunciacionOk && ReconocimientoVoz) {
-      mensaje.textContent = "🎤 Say the phrase correctly to go to the next one.";
+      mensaje.textContent = "🎤 Say it to continue";
       return;
     }
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();

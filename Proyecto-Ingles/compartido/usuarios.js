@@ -3,24 +3,29 @@
    Cuentas y sesión: login, registro, cerrar sesión, historial y ventanas (modales).
    ============================================================ */
 
+  // Identificador único de cada partida (evita duplicados al importar/exportar).
+  function nuevoIdRanking() {
+    return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  }
+
+  // Usuarios pre-cargados del equipo (también los usa el ranking)
+  const USUARIOS_POR_DEFECTO = [
+    { user: 'Jhojan', pass: '111111' },
+    { user: 'Erick', pass: '222222' },
+    { user: 'Dennis', pass: '333333' },
+    { user: 'Belen', pass: '444444' },
+    { user: 'Adriel', pass: '555555' }
+  ];
+
     // LOGIN
   function login() {
     const user = document.getElementById('user').value;
     const pass = document.getElementById('pass').value;
     
-    // Usuarios pre-cargados del equipo
-    const usuariosPorDefecto = [
-      { user: 'Jhojan', pass: '111111' },
-      { user: 'Erick', pass: '222222' },
-      { user: 'Dennis', pass: '333333' },
-      { user: 'Belen', pass: '444444' },
-      { user: 'Adriel', pass: '555555' }
-    ];
-    
     // Obtener usuarios guardados O usar los por defecto
     let usuarios = JSON.parse(localStorage.getItem('usuarios'));
     if (!usuarios) {
-      usuarios = usuariosPorDefecto;
+      usuarios = USUARIOS_POR_DEFECTO.slice();
       localStorage.setItem('usuarios', JSON.stringify(usuarios));
     }
   
@@ -135,7 +140,7 @@
   function guardarProgreso(actividad) {
     const user = localStorage.getItem('userActual');
     let historial = JSON.parse(localStorage.getItem('hist_' + user) || '[]');
-    historial.push({ fecha: new Date().toLocaleString(), actividad });
+    historial.push({ id: nuevoIdRanking(), fecha: new Date().toLocaleString(), actividad });
     localStorage.setItem('hist_' + user, JSON.stringify(historial));
   }
     // === SISTEMA DE MODALES BONITOS ===
@@ -182,6 +187,16 @@
   }
 
   // === HISTORIAL MEJORADO (Guarda resumen al terminar) ===
+  // Dificultad de la partida que acaba de terminar. Se guarda en el historial
+  // para que el ranking sepa en qué nivel se consiguió cada puntaje.
+  function dificultadDeLaPartida() {
+    if (MODOS_VERBOS.includes(modoActual) && typeof nivelFlash !== "undefined") return nivelFlash;
+    if (modoActual === "oraciones" && typeof nivelOraciones !== "undefined") return nivelOraciones;
+    if (modoActual === "frases" && typeof nivelFrases !== "undefined") return nivelFrases;
+    if (typeof dificultadActual !== "undefined") return dificultadActual;
+    return "facil";
+  }
+
   function guardarResumenEnHistorial() {
     const user = localStorage.getItem('userActual');
     let historial = JSON.parse(localStorage.getItem('hist_' + user) || '[]');
@@ -204,8 +219,10 @@
     }
 
     historial.push({
+      id: nuevoIdRanking(),
       fecha: new Date().toLocaleString(),
       modo: nombreModo,
+      dificultad: dificultadDeLaPartida(),
       puntaje: puntos,
       rachaMaxima: mejorRacha
     });
@@ -222,7 +239,7 @@
     const contenedor = document.getElementById('listaHistorial');
     
     if (historial.length === 0) {
-      contenedor.innerHTML = '<p style="text-align:center; color:#777; padding:20px;">📭 No hay registros aún. ¡Juega tu primera partida!</p>';
+      contenedor.innerHTML = '<p style="text-align:center; color:#777; padding:20px;">📭 Aún no hay partidas.</p>';
     } else {
       let html = '';
       // Mostramos las últimas 10 partidas (de la más reciente a la más antigua)
@@ -231,7 +248,9 @@
           <div style="background:#f5f5f5; border-radius:12px; padding:15px; margin-bottom:10px; border-left:4px solid #58CC02;">
             <div style="font-weight:bold; color:#1B1035; margin-bottom:5px;"> ${h.modo}</div>
             <div style="font-size:0.85rem; color:#777; margin-bottom:8px;">📅 ${h.fecha}</div>
-            <div style="display:flex; gap:15px;">
+            <div style="display:flex; gap:15px; flex-wrap:wrap;">
+              ${typeof dificultadDeRegistro === 'function' && typeof nombreDificultadRanking === 'function'
+                ? `<span style="color:#1B1035;">🎚️ ${nombreDificultadRanking(dificultadDeRegistro(h))}</span>` : ''}
               <span style="color:#58CC02; font-weight:bold;">⭐ ${h.puntaje} pts</span>
               <span style="color:#FF6EC7; font-weight:bold;">🔥 Racha: ${h.rachaMaxima}</span>
             </div>

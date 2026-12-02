@@ -4,6 +4,52 @@
    ============================================================ */
 
   /* ============================================================
+     SONIDOS DE ACIERTO Y FALLO (se generan con el navegador, no hay archivos)
+     - sonidoAcierto(): campanita alegre al ganar puntos.
+     - sonidoFallo():   tono grave corto al equivocarse.
+     ============================================================ */
+  let contextoSonidos = null;
+
+  function obtenerContextoSonidos() {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return null;
+    if (!contextoSonidos) contextoSonidos = new Ctx();
+    if (contextoSonidos.state === "suspended") contextoSonidos.resume();
+    return contextoSonidos;
+  }
+
+  // Toca una lista de notas [frecuencia, retraso, duracion] con el tipo de onda indicado
+  function tocarNotas(notas, tipo, volumen) {
+    try {
+      const ctx = obtenerContextoSonidos();
+      if (!ctx) return;
+      const ahora = ctx.currentTime;
+      notas.forEach(function (n) {
+        const inicio = ahora + n[1];
+        const osc = ctx.createOscillator();
+        const gan = ctx.createGain();
+        osc.type = tipo;
+        osc.frequency.setValueAtTime(n[0], inicio);
+        gan.gain.setValueAtTime(0.0001, inicio);
+        gan.gain.exponentialRampToValueAtTime(volumen, inicio + 0.02);
+        gan.gain.exponentialRampToValueAtTime(0.0001, inicio + n[2]);
+        osc.connect(gan);
+        gan.connect(ctx.destination);
+        osc.start(inicio);
+        osc.stop(inicio + n[2] + 0.02);
+      });
+    } catch (e) { /* si el navegador bloquea el audio, el juego sigue */ }
+  }
+
+  function sonidoAcierto() {
+    tocarNotas([[523.25, 0, 0.18], [659.25, 0.09, 0.18], [783.99, 0.18, 0.18], [1046.5, 0.27, 0.35]], "sine", 0.2);
+  }
+
+  function sonidoFallo() {
+    tocarNotas([[220, 0, 0.2], [164.81, 0.16, 0.35]], "sawtooth", 0.12);
+  }
+
+  /* ============================================================
      PASO AUDIO 1: que la página HABLE (texto -> voz)
      Usa "speechSynthesis", que viene incluido en el navegador:
      no hay que descargar archivos de audio ni pagar nada.
@@ -83,7 +129,7 @@ function decirPalabraRapida(texto) {
     btnMic.textContent = textoBotonMic();
    
     if (!ReconocimientoVoz) {
-      mensaje.textContent = "Your browser can't recognize speech. Try Chrome or Edge.";
+      mensaje.textContent = "Speech not supported. Try Chrome or Edge.";
     }
   }
 
@@ -109,11 +155,11 @@ function decirPalabraRapida(texto) {
       if (evento.error === "not-allowed" || evento.error === "service-not-allowed") {
         mensaje.textContent = "I need permission to use the microphone.";
       } else if (evento.error === "network") {
-        mensaje.textContent = "No internet (or the voice service is blocked). Check your connection or try Chrome.";
+        mensaje.textContent = "No internet or voice service. Try Chrome.";
       } else if (evento.error === "no-speech") {
-        mensaje.textContent = "I didn't hear you, try again.";
+        mensaje.textContent = "I didn't hear you. Try again.";
       } else {
-        mensaje.textContent = "I could not hear you (" + evento.error + "). Try again.";
+        mensaje.textContent = "Couldn't hear you. Try again.";
       }
     };
 
@@ -142,8 +188,8 @@ function decirPalabraRapida(texto) {
     if (modoActual === "completo" || modoActual === "frases") {
       respondiendo = false;
       const ok = escuchadas.some(t => t === correcta || t.split(" ").includes(correcta));
-      mensaje.textContent = ok ? "Great pronunciation! 🎤🎉"
-        : 'I heard: "' + (escuchadas[0] || "...") + '" — try again!';
+      mensaje.textContent = ok ? "🎤🎉 Great!"
+        : 'I heard: "' + (escuchadas[0] || "...") + '"';
       if (ok) pronunciacionOk = true;
       else manejarFallo(q.respuestaCorrecta, 'I heard: "' + (escuchadas[0] || "...") + '"');
       return;
@@ -162,7 +208,7 @@ function decirPalabraRapida(texto) {
 
     marcarResultado(esCorrecto, q.respuestaCorrecta);
     if (!esCorrecto && escuchadas[0]) {
-      mensaje.textContent = 'I heard: "' + escuchadas[0] + '" — It was: ' + q.respuestaCorrecta;
+      mensaje.textContent = 'I heard: "' + escuchadas[0] + '" · It was: ' + q.respuestaCorrecta;
     }
     avanzar();
   }

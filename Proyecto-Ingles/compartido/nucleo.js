@@ -18,6 +18,14 @@
   let pronunciacionOk = false; // modo completo, paso 3: ¿ya lo dijo bien?
   let dificultadActual = "facil";
 
+  // Puntos por cada acierto según la dificultad (premia jugar en niveles más difíciles).
+  // Si quieres cambiar el balance del juego, solo edita estos 3 números.
+  const PUNTOS_POR_NIVEL = { facil: 10, medio: 20, dificil: 30 };
+
+  function puntosPorAcierto() {
+    return PUNTOS_POR_NIVEL[dificultadDeLaPartida()] || PUNTOS_POR_NIVEL.facil;
+  }
+
 
 function seleccionarDificultad(nivel, btn) {
   dificultadActual = nivel;
@@ -120,7 +128,7 @@ function resaltarDificultadMenu(nivel, btn) {
 
     // Si ese nivel todavía no tiene contenido, avisamos y no abrimos el juego
     if (preguntas.length === 0) {
-      mostrarAlerta('Aún no hay contenido', '🚧 Este nivel todavía no tiene preguntas en este modo. Prueba el nivel <b>Fácil</b>.');
+      mostrarAlerta('Sin contenido', '🚧 Este nivel aún no tiene preguntas. Prueba <b>Fácil</b>.');
       return;
     }
 
@@ -177,8 +185,9 @@ function resaltarDificultadMenu(nivel, btn) {
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
     document.getElementById("juegoEnCurso").classList.add("oculto");
     document.getElementById("juegoFinal").classList.add("oculto");
-    // Vuelve al menú de donde vino: los modos de verbos al submenú, los demás al principal
+    // Vuelve al menú de donde vino: verbos -> su submenú, Q&A -> su menú de dificultad, los demás -> el principal
     if (MODOS_VERBOS.includes(modoActual)) mostrarMenuVerbos();
+    else if (modoActual === "preguntas" && typeof abrirPantallaNivelPreguntas === "function") abrirPantallaNivelPreguntas();
     else mostrarMenuPrincipal();
   }
 
@@ -364,37 +373,46 @@ function resaltarDificultadMenu(nivel, btn) {
   // No se avanza hasta acertar.
   function manejarFallo(respuestaCorrecta, extra) {
     intentos++;
+    // Suena el fallo solo donde se juegan puntos (no en los pasos de práctica)
+    if (!(modoActual === "completo" && pasoCompleto === 3) && !(modoActual === "frases" && pasoFrase !== 1)) {
+      sonidoFallo();
+    }
     if (intentos === 1 && !(modoActual === "completo" && pasoCompleto === 3) && !(modoActual === "frases" && pasoFrase !== 1)) {
       racha = 0;
       document.getElementById("chipRacha").textContent = "🔥 Streak: " + racha;
     }
     if (intentos >= 3) {
-      mensaje.textContent = "💡 Listen to the help and try again!";
+      mensaje.textContent = "💡 Listen and try again!";
       decirEnVozAlta(respuestaCorrecta, 0.6);
     } else {
-      mensaje.textContent = "❌ Not quite. Try again! (attempt " + intentos + " of 3)";
+      mensaje.textContent = "❌ Try again (" + intentos + "/3)";
     }
     if (extra) mensaje.textContent += " — " + extra;
   }
 
   function marcarResultado(esCorrecto, respuestaCorrecta, sumarPuntos = true) {
     document.querySelector(".carrusel").classList.add("revelada");
-    decirEnVozAlta(respuestaCorrecta, 0.9); // al responder, escuchás la pronunciación correcta
+    // la pronunciación suena un instante después, para que se oiga primero el sonido
+    setTimeout(function () { decirEnVozAlta(respuestaCorrecta, 0.9); }, 500);
     if (esCorrecto) {
-      mensaje.textContent = "Great job! 🎉";
+      mensaje.textContent = "🎉 Great!";
       // Los puntos y la racha solo se suman si acertó a la primera
       if (intentos === 0 && sumarPuntos) {
-        puntos += 10;
+        const ganados = puntosPorAcierto();
+        puntos += ganados;
+        mensaje.textContent = "🎉 +" + ganados + " pts";
+        sonidoAcierto();
         racha += 1;
         if (racha > mejorRacha) {
           mejorRacha = racha;
           guardarMejorRacha(modoActual, mejorRacha);
         }
       } else if (intentos > 0) {
-        mensaje.textContent = "Correct! 👍 (no points, you needed help)";
+        mensaje.textContent = "👍 Correct (no points)";
       }
     } else {
       mensaje.textContent = "It was: " + respuestaCorrecta;
+      sonidoFallo();
       racha = 0;
     }
     document.getElementById("chipPuntos").textContent = "⭐ " + puntos + " points";
@@ -422,7 +440,7 @@ function resaltarDificultadMenu(nivel, btn) {
     document.getElementById("juegoFinal").classList.remove("oculto");
 
     document.getElementById("resultadoTexto").textContent =
-      "Score: " + puntos + " points (" + Math.round(puntos/10) + " / " + preguntas.length + " correct)";
+      "Score: " + puntos + " points (" + Math.round(puntos / puntosPorAcierto()) + " / " + preguntas.length + " correct)";
     document.getElementById("mejorRachaTexto").textContent =
       "🔥 Best streak: " + mejorRacha;
 
@@ -490,7 +508,7 @@ function resaltarDificultadMenu(nivel, btn) {
       estado.nivelFrases = nivelFrases;
     }
     localStorage.setItem(claveGuardado(modoActual), JSON.stringify(estado));
-    mostrarAlerta('⏸️ Juego pausado', '✅ Tu progreso fue guardado correctamente.<br><br>Puedes salir y continuar cuando quieras.');
+    mostrarAlerta('⏸️ Juego pausado', '✅ Progreso guardado.');
     volverAlMenu();
   }
 
@@ -528,6 +546,10 @@ function resaltarDificultadMenu(nivel, btn) {
       if (modo === "preguntas") { abrirPantallaNivelPreguntas(); return; }
       if (modo === "musica") {
         if (typeof abrirSeccionMusica === "function") abrirSeccionMusica();
+        return;
+      }
+      if (modo === "ranking") {
+        if (typeof verRanking === "function") verRanking();
         return;
       }
       iniciarModo(modo);

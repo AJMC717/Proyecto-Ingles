@@ -76,10 +76,10 @@
       inputRespuesta.placeholder = textoPlaceholder();
       prepararZonaTexto();
     } else if (n === 2) {
-      mensaje.textContent = "🔊 Step 2: listen to the word as many times as you want.";
+      mensaje.textContent = "🔊 Step 2: listen";
       btnPaso.textContent = "Now speak ➡";
     } else {
-      mensaje.textContent = "🎤 Step 3: say the word out loud!";
+      mensaje.textContent = "🎤 Step 3: say it!";
       btnPaso.textContent = "Next picture ➡";
       prepararZonaHablar();
     }
@@ -92,7 +92,7 @@
     } else {
       // Para pasar a la siguiente imagen hay que pronunciar bien (si el navegador reconoce voz)
       if (!pronunciacionOk && ReconocimientoVoz) {
-        mensaje.textContent = "🎤 Say the word correctly to go to the next picture.";
+        mensaje.textContent = "🎤 Say it to continue";
         return;
       }
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
@@ -143,7 +143,8 @@
   }
 
   // Al tocar un nivel empieza el juego
-  document.querySelectorAll(".boton-nivel").forEach(function (boton) {
+  // Solo los botones de la pantalla de nivel de Flash Cards (Q&A usa la misma clase "boton-nivel")
+  document.querySelectorAll("#pantallaNivel .boton-nivel").forEach(function (boton) {
     boton.addEventListener("click", function () {
       nivelFlash = boton.dataset.nivel;
       const modo = modoPendiente;
