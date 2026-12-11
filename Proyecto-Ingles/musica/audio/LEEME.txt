@@ -26,9 +26,6 @@ ESTRUCTURA:
 Cuando se agregue la Song 2 o Song 3 de una dificultad, crea su propia
 carpeta y usa los mismos nombres linea1.mp3, linea2.mp3, etc.
 
-Cada carpeta tiene su propio LEEME.txt con la letra que corresponde
-a cada archivo.
-
 El módulo "Listen, Sing and Speak" reproduce las pistas con new Audio().
 Si algún archivo no existe o el navegador no puede reproducirlo, se usa
 automáticamente la voz del navegador (speechSynthesis) como respaldo.

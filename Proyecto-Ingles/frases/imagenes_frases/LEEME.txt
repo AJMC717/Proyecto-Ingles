@@ -1,7 +1,0 @@
-Imágenes de las frases (.jpeg), con estos nombres exactos:
-
-  GoodMorning.jpeg
-  HowAreYou.jpeg
-  WhatIsYourName.jpeg
-  NiceToMeetYou.jpeg
-  ThankYouVeryMuch.jpeg
