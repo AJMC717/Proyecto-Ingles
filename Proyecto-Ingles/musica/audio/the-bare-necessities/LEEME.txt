@@ -1,0 +1,16 @@
+Easy - Song 2: The Bare Necessities - The Jungle Book
+
+Coloque aquí los 6 archivos MP3 de la guía, con estos nombres exactos:
+
+  linea1.mp3   -> Look for the bare necessities
+  linea2.mp3   -> The simple bare necessities
+  linea3.mp3   -> Forget about your worries and your strife
+  linea4.mp3   -> I mean the bare necessities
+  linea5.mp3   -> Old Mother Nature's recipes
+  linea6.mp3   -> That brings the bare necessities of life
+
+Cada archivo debe contener solo el fragmento correspondiente a esa línea.
+La ronda 2 reutiliza los mismos 6 archivos.
+
+Si algún archivo falta o no se puede reproducir, el módulo usa
+automáticamente la voz del navegador (speechSynthesis) como respaldo.

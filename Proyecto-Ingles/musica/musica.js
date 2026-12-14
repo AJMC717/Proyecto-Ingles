@@ -15,6 +15,15 @@ const CANCION_FACIL = [
   { id: 4, text: "If you're happy and you know it, clap your hands. (Clap-clap)", audio: "musica/audio/if-youre-happy/linea4.mp3" }
 ];
 
+const CANCION_FACIL_2 = [
+  { id: 1, text: "Look for the bare necessities", audio: "musica/audio/the-bare-necessities/linea1.mp3" },
+  { id: 2, text: "The simple bare necessities", audio: "musica/audio/the-bare-necessities/linea2.mp3" },
+  { id: 3, text: "Forget about your worries and your strife", audio: "musica/audio/the-bare-necessities/linea3.mp3" },
+  { id: 4, text: "I mean the bare necessities", audio: "musica/audio/the-bare-necessities/linea4.mp3" },
+  { id: 5, text: "Old Mother Nature's recipes", audio: "musica/audio/the-bare-necessities/linea5.mp3" },
+  { id: 6, text: "That brings the bare necessities of life", audio: "musica/audio/the-bare-necessities/linea6.mp3" }
+];
+
 const CANCION_MEDIA = [
   { id: 1, text: "I used to rule the world\nSeas would rise when I gave the Word", audio: "musica/audio/viva-la-vida/linea1.mp3" },
   { id: 2, text: "Now in the morning, I sleep alone\nSweep the streets I used to own", audio: "musica/audio/viva-la-vida/linea2.mp3" },
@@ -28,8 +37,32 @@ const CANCION_MEDIA = [
   { id: 10, text: "Never an honest word\nAnd that was when I ruled the world", audio: "musica/audio/viva-la-vida/linea10.mp3" }
 ];
 
+const CANCION_MEDIA_2 = [
+  { id: 1, text: "And under the lights when everything goes", audio: "musica/audio/cant-stop-the-feeling/linea1.mp3" },
+  { id: 2, text: "Nowhere to hide when I'm getting you close", audio: "musica/audio/cant-stop-the-feeling/linea2.mp3" },
+  { id: 3, text: "When we move, well, you already know", audio: "musica/audio/cant-stop-the-feeling/linea3.mp3" },
+  { id: 4, text: "So just imagine", audio: "musica/audio/cant-stop-the-feeling/linea4.mp3" },
+  { id: 5, text: "Nothing I can see but you when you dance, dance, dance", audio: "musica/audio/cant-stop-the-feeling/linea5.mp3" },
+  { id: 6, text: "A feeling good, good, creeping up on you", audio: "musica/audio/cant-stop-the-feeling/linea6.mp3" },
+  { id: 7, text: "All those things I shouldn't do", audio: "musica/audio/cant-stop-the-feeling/linea7.mp3" },
+  { id: 8, text: "And ain't nobody leaving soon, so keep dancing", audio: "musica/audio/cant-stop-the-feeling/linea8.mp3" },
+  { id: 9, text: "I can't stop the feeling", audio: "musica/audio/cant-stop-the-feeling/linea9.mp3" },
+  { id: 10, text: "So just dance, dance, dance, so just dance, dance, dance, come on", audio: "musica/audio/cant-stop-the-feeling/linea10.mp3" }
+];
+
+const CANCION_DIFICIL = [
+  { id: 1, text: "It might seem crazy what I'm 'bout to say", audio: "musica/audio/happy-pharrell-williams/linea1.mp3" },
+  { id: 2, text: "Sunshine, she's here, you can take a break", audio: "musica/audio/happy-pharrell-williams/linea2.mp3" },
+  { id: 3, text: "I'm a hot air balloon that could go to space", audio: "musica/audio/happy-pharrell-williams/linea3.mp3" },
+  { id: 4, text: "With the air, like I don't care, baby, by the way, huh", audio: "musica/audio/happy-pharrell-williams/linea4.mp3" },
+  { id: 5, text: "(Because I'm happy) clap along if you feel like a room without a roof", audio: "musica/audio/happy-pharrell-williams/linea5.mp3" },
+  { id: 6, text: "(Because I'm happy) clap along if you feel like happiness is the truth", audio: "musica/audio/happy-pharrell-williams/linea6.mp3" },
+  { id: 7, text: "(Because I'm happy) clap along if you know what happiness is to you", audio: "musica/audio/happy-pharrell-williams/linea7.mp3" },
+  { id: 8, text: "(Because I'm happy) clap along if you feel like that's what you wanna do", audio: "musica/audio/happy-pharrell-williams/linea8.mp3" }
+];
+
 const CATALOGO_CANCIONES = [
-  // Easy: 3 canciones (la primera está disponible; las otras se irán agregando).
+  // Easy: 3 canciones (las dos primeras están disponibles).
   {
     id: 1,
     numero: 1,
@@ -42,11 +75,11 @@ const CATALOGO_CANCIONES = [
   {
     id: 3,
     numero: 2,
-    titulo: "",
+    titulo: "The Bare Necessities - The Jungle Book",
     dificultad: "facil",
-    frases: 0,
-    disponible: false,
-    datos: null
+    frases: CANCION_FACIL_2.length,
+    disponible: true,
+    datos: CANCION_FACIL_2
   },
   {
     id: 4,
@@ -71,11 +104,11 @@ const CATALOGO_CANCIONES = [
   {
     id: 5,
     numero: 2,
-    titulo: "",
+    titulo: "Justin Timberlake - CAN'T STOP THE FEELING!",
     dificultad: "medio",
-    frases: 0,
-    disponible: false,
-    datos: null
+    frases: CANCION_MEDIA_2.length,
+    disponible: true,
+    datos: CANCION_MEDIA_2
   },
   {
     id: 6,
@@ -87,15 +120,15 @@ const CATALOGO_CANCIONES = [
     datos: null
   },
 
-  // Hard: 3 canciones (todavía no hay audios ni letras).
+  // Hard: 3 canciones (la primera está disponible).
   {
     id: 7,
     numero: 1,
-    titulo: "",
+    titulo: "Pharrell Williams - Happy",
     dificultad: "dificil",
-    frases: 0,
-    disponible: false,
-    datos: null
+    frases: CANCION_DIFICIL.length,
+    disponible: true,
+    datos: CANCION_DIFICIL
   },
   {
     id: 8,
@@ -118,6 +151,12 @@ const CATALOGO_CANCIONES = [
 ];
 
 const MUSICA_TOTAL_RONDAS = 2;
+
+// Modo de prueba: en true, todas las canciones aparecen desbloqueadas
+// sin tener que completar la anterior. Cambiar a false para el
+// comportamiento normal (desbloqueo progresivo).
+const MUSICA_DESBLOQUEAR_TODO = true;
+
 // Puntos por línea según la dificultad (mismo estándar que el resto del juego:
 // PUNTOS_POR_NIVEL está en nucleo.js).
 function puntosPorLineaMusica() {
@@ -663,6 +702,7 @@ function marcarCancionCompletadaMusica(cancion) {
 
 function cancionDesbloqueadaMusica(cancion, completadas) {
   if (!cancion) return false;
+  if (MUSICA_DESBLOQUEAR_TODO) return true;
   if (cancion.numero <= 1) return true;
 
   const anterior = CATALOGO_CANCIONES.find(function (item) {

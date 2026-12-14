@@ -11,6 +11,14 @@ ESTRUCTURA:
       linea3.mp3
       linea4.mp3
 
+    the-bare-necessities/ -> Easy - Song 2: The Bare Necessities - The Jungle Book
+      linea1.mp3
+      linea2.mp3
+      linea3.mp3
+      linea4.mp3
+      linea5.mp3
+      linea6.mp3
+
     viva-la-vida/       -> Medium - Song 1: Coldplay - Viva la Vida
       linea1.mp3
       linea2.mp3
@@ -23,8 +31,33 @@ ESTRUCTURA:
       linea9.mp3
       linea10.mp3
 
+    cant-stop-the-feeling/ -> Medium - Song 2: Justin Timberlake - CAN'T STOP THE FEELING!
+      linea1.mp3
+      linea2.mp3
+      linea3.mp3
+      linea4.mp3
+      linea5.mp3
+      linea6.mp3
+      linea7.mp3
+      linea8.mp3
+      linea9.mp3
+      linea10.mp3
+
+    happy-pharrell-williams/ -> Hard - Song 1: Pharrell Williams - Happy
+      linea1.mp3
+      linea2.mp3
+      linea3.mp3
+      linea4.mp3
+      linea5.mp3
+      linea6.mp3
+      linea7.mp3
+      linea8.mp3
+
 Cuando se agregue la Song 2 o Song 3 de una dificultad, crea su propia
 carpeta y usa los mismos nombres linea1.mp3, linea2.mp3, etc.
+
+Cada carpeta tiene su propio LEEME.txt con la letra que corresponde
+a cada archivo.
 
 El módulo "Listen, Sing and Speak" reproduce las pistas con new Audio().
 Si algún archivo no existe o el navegador no puede reproducirlo, se usa

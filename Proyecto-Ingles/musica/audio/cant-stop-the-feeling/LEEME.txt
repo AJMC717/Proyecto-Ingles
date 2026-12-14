@@ -1,0 +1,17 @@
+Medium - Song 2: Justin Timberlake - CAN'T STOP THE FEELING!
+
+Coloque aquí los 10 archivos MP3 de la guía, con estos nombres exactos:
+
+  linea1.mp3   -> And under the lights when everything goes
+  linea2.mp3   -> Nowhere to hide when I'm getting you close
+  linea3.mp3   -> When we move, well, you already know
+  linea4.mp3   -> So just imagine
+  linea5.mp3   -> Nothing I can see but you when you dance, dance, dance
+  linea6.mp3   -> A feeling good, good, creeping up on you
+  linea7.mp3   -> All those things I shouldn't do
+  linea8.mp3   -> And ain't nobody leaving soon, so keep dancing
+  linea9.mp3   -> I can't stop the feeling
+  linea10.mp3  -> So just dance, dance, dance, so just dance, dance, dance, come on
+
+Si algún archivo falta o no se puede reproducir, el módulo usa
+automáticamente la voz del navegador (speechSynthesis) como respaldo.

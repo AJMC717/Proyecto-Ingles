@@ -1,0 +1,18 @@
+Hard - Song 1: Pharrell Williams - Happy
+
+Coloque aquí los 8 archivos MP3 de la guía, con estos nombres exactos:
+
+  linea1.mp3   -> It might seem crazy what I'm 'bout to say
+  linea2.mp3   -> Sunshine, she's here, you can take a break
+  linea3.mp3   -> I'm a hot air balloon that could go to space
+  linea4.mp3   -> With the air, like I don't care, baby, by the way, huh
+  linea5.mp3   -> (Because I'm happy) clap along if you feel like a room without a roof
+  linea6.mp3   -> (Because I'm happy) clap along if you feel like happiness is the truth
+  linea7.mp3   -> (Because I'm happy) clap along if you know what happiness is to you
+  linea8.mp3   -> (Because I'm happy) clap along if you feel like that's what you wanna do
+
+Cada archivo debe contener solo el fragmento correspondiente a esa línea.
+La ronda 2 reutiliza los mismos 8 archivos.
+
+Si algún archivo falta o no se puede reproducir, el módulo usa
+automáticamente la voz del navegador (speechSynthesis) como respaldo.
